@@ -555,17 +555,28 @@ function initMobileNav() {
   const links = document.querySelector('.nav__links');
   if (!toggle || !links) return;
   toggle.addEventListener('click', () => {
-    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    const open = links.style.display !== 'flex';
+    links.style.display = open ? 'flex' : 'none';
     links.style.flexDirection = 'column';
     links.style.position = 'absolute';
     links.style.top = '100%'; links.style.left = '0'; links.style.right = '0';
     links.style.background = 'rgba(6,10,22,0.95)';
     links.style.backdropFilter = 'blur(20px)';
     links.style.padding = '1.5rem 2rem';
+    toggle.setAttribute('aria-expanded', String(open));
   });
   // Close the menu when a link is tapped
   links.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => { links.style.display = 'none'; });
+    a.addEventListener('click', () => { links.style.display = 'none'; toggle.setAttribute('aria-expanded', 'false'); });
+  });
+  // Inline display:none from a mobile tap would override the desktop
+  // stylesheet (display:flex) after a resize, so clear all inline styles
+  // once the viewport is wide enough for the normal nav again.
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+      links.removeAttribute('style');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
   });
 }
 
