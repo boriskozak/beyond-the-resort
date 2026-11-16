@@ -296,15 +296,15 @@ function renderPagination() {
 
   if (totalPages <= 1) { container.innerHTML = ''; return; }
 
-  let html = `<button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" data-page="prev">←</button>`;
+  let html = `<button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" data-page="prev" aria-label="Previous page" ${currentPage === 1 ? 'disabled' : ''}>←</button>`;
   for (let i = 1; i <= totalPages; i++) {
     if (totalPages > 7 && i > 2 && i < totalPages - 1 && Math.abs(i - currentPage) > 1) {
       if (i === 3 || i === totalPages - 2) html += `<span class="page-dots">…</span>`;
       continue;
     }
-    html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+    html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}" ${i === currentPage ? 'aria-current="page"' : ''}>${i}</button>`;
   }
-  html += `<button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" data-page="next">→</button>`;
+  html += `<button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" data-page="next" aria-label="Next page" ${currentPage === totalPages ? 'disabled' : ''}>→</button>`;
 
   container.innerHTML = html;
   container.querySelectorAll('.page-btn').forEach(btn => {
