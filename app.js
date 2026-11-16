@@ -390,9 +390,11 @@ function applyFilters() {
 
 // ───────── MODAL ─────────
 let currentModalTripId = null;
+let lastFocusedBeforeModal = null;
 
 function openModal(trip) {
   currentModalTripId = trip.id;
+  lastFocusedBeforeModal = document.activeElement;
   // Update URL hash without scrolling
   history.replaceState(null, '', '#' + trip.id);
 
@@ -455,6 +457,8 @@ function openModal(trip) {
 
   o.classList.add('active');
   document.body.style.overflow = 'hidden';
+  // Move keyboard focus into the dialog; the close button is first
+  document.getElementById('modal-close').focus();
   setTimeout(() => {
     document.querySelectorAll('.modal__rating-fill').forEach(b => { b.style.width = b.dataset.width; });
   }, 600);
@@ -465,6 +469,11 @@ function closeModal() {
   document.body.style.overflow = '';
   currentModalTripId = null;
   history.replaceState(null, '', window.location.pathname);
+  // Return focus to whatever opened the dialog (e.g. the trip card)
+  if (lastFocusedBeforeModal && document.contains(lastFocusedBeforeModal) && typeof lastFocusedBeforeModal.focus === 'function') {
+    lastFocusedBeforeModal.focus();
+  }
+  lastFocusedBeforeModal = null;
 }
 
 function initModal() {
