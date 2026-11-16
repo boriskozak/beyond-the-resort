@@ -362,12 +362,21 @@ function getRegion(trip) {
 }
 
 function initFilters() {
+  // Expose the active filter per group to assistive tech (the .active
+  // class alone is not announced)
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+  });
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const type = btn.dataset.type;
       const filter = btn.dataset.filter;
-      document.querySelectorAll(`.filter-btn[data-type="${type}"]`).forEach(b => b.classList.remove('active'));
+      document.querySelectorAll(`.filter-btn[data-type="${type}"]`).forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       if (type === 'transport') activeTransport = filter;
       if (type === 'vibe') activeVibe = filter;
       if (type === 'region') activeRegion = filter;
