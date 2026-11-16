@@ -255,7 +255,7 @@
             </svg>
             Find Clint's Airbnb
           </a>
-          <button class="modal__cta">
+          <button class="modal__cta" id="modal-reserve">
             Reserve Your Spot
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
               <line x1="5" y1="12" x2="19" y2="12" />
@@ -331,7 +331,7 @@
           <p>Be the first to know when new expeditions drop.</p>
           <form class="footer__newsletter-form"
             onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('.footer__newsletter-btn').textContent='✓ Subscribed'; this.querySelector('.footer__newsletter-btn').style.pointerEvents='none';">
-            <input type="email" class="footer__newsletter-input" placeholder="your@email.com" required>
+            <input type="email" id="newsletter-email" class="footer__newsletter-input" placeholder="your@email.com" required>
             <button type="submit" class="footer__newsletter-btn">Subscribe</button>
           </form>
         </div>

@@ -552,6 +552,20 @@ function initClintDecider() {
   });
 }
 
+// ───────── RESERVE BUTTON ─────────
+function initReserveButton() {
+  // "Reserve Your Spot" did nothing; send the user to the waitlist
+  // signup in the footer and put focus in the email field.
+  const btn = document.getElementById('modal-reserve');
+  const input = document.getElementById('newsletter-email');
+  if (!btn || !input) return;
+  btn.addEventListener('click', () => {
+    closeModal();
+    document.getElementById('footer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    input.focus({ preventScroll: true });
+  });
+}
+
 // ───────── SCROLL REVEAL ─────────
 function initScrollReveal() {
   const obs = new IntersectionObserver(entries => {
@@ -607,6 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateResultCount();
   initFilters();
   initModal();
+  initReserveButton();
   initScrollReveal();
   initSmoothScroll();
   initMobileNav();
