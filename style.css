@@ -1899,3 +1899,9 @@ body:hover .cursor-glow {
     transform: none;
   }
 }
+
+/* --- Keyboard Focus --- */
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
